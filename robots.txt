@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://5t3p1n51d3.github.io/taras-vdovych-smm-head/sitemap.xml
