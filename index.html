@@ -2333,11 +2333,25 @@
     if (head && el.querySelector(".sec-body.shut")) head.click();
     try { el.scrollIntoView({behavior:"smooth", block:"start"}); } catch (e) { el.scrollIntoView(); }
   }
+  /* the hero sits above every view, so landing on it again reads as "nothing happened":
+     a route change goes to the section itself, and only the bare URL opens at the top */
+  function toSection(){
+    var m = document.getElementById("main");
+    if (!m) return;
+    var nav = document.getElementById("nav");
+    var y = m.getBoundingClientRect().top + (window.pageYOffset || 0)
+            - ((nav ? nav.offsetHeight : 56) + 10);
+    y = Math.max(0, Math.round(y));
+    try { scrollTo({top:y, behavior:"auto"}); } catch (e) { scrollTo(0, y); }
+  }
+  var firstRoute = true;
   function route(){
     var h = (location.hash || "").replace(/^#/, "");
     if (!h || VIEWS.indexOf(h) >= 0) {
       showView(h || "cv");
-      try { scrollTo({top:0, behavior:"smooth"}); } catch (e) { scrollTo(0,0); }
+      if (!h && firstRoute) { try { scrollTo({top:0}); } catch (e) { scrollTo(0,0); } }
+      else { setTimeout(toSection, 20); }
+      firstRoute = false;
     } else {
       showView("cv");
       setTimeout(function(){ openSection(document.getElementById(h)); }, 30);
@@ -2345,6 +2359,11 @@
     setTimeout(drawProgress, 60);
   }
   addEventListener("hashchange", route);
+  menuLinks.forEach(function(a){
+    a.addEventListener("click", function(){
+      if (location.hash === a.getAttribute("href")) setTimeout(toSection, 20);
+    });
+  });
   route();
 
   /* ---- theme ---- */
