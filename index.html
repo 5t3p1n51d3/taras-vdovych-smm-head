@@ -132,12 +132,13 @@
     color:var(--ink);margin-top:2px;line-height:1.2}
   .roadnote{margin-top:16px;text-align:center;font-family:var(--mono);font-size:11px;
     letter-spacing:.1em;color:var(--dim)}
+  .road.narrow .rstop .rlbl{left:28px;right:auto;bottom:auto;top:-23px;margin-left:0;
+    width:min(54vw,230px);text-align:left}
+  .road.narrow .rstop .rttl{font-size:14.5px}
+  .road.narrow .rstop .rno{font-size:9.5px}
+  .road.narrow .roadnote{margin-top:18px}
   @media (max-width:860px){
-    .roadbox{overflow-x:auto;scrollbar-width:none}
-    .roadbox::-webkit-scrollbar{display:none}
-    .roadinner{min-width:680px}
-    .rstop .rlbl{width:120px;margin-left:-60px;bottom:48px}
-    .rstop .rttl{font-size:13px}
+    .rstop .rttl{font-size:13.5px}
   }
   /* ---------- case grid ---------- */
   .pgrid{display:grid;gap:18px;margin-top:26px;
@@ -635,12 +636,12 @@
     <svg class="roadsvg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet">
       <path class="rbase" d="M13.0 495.0 L130.0 495.0 Q147.0 495.0 154.0 479.5 L174.0 435.5 Q181.0 420.0 198.0 420.0 L298.0 420.0 Q315.0 420.0 322.0 404.5 L342.0 360.5 Q349.0 345.0 366.0 345.0 L466.0 345.0 Q483.0 345.0 490.0 329.5 L510.0 285.5 Q517.0 270.0 534.0 270.0 L634.0 270.0 Q651.0 270.0 658.0 254.5 L678.0 210.5 Q685.0 195.0 702.0 195.0 L802.0 195.0 Q819.0 195.0 826.0 179.5 L846.0 135.5 Q853.0 120.0 870.0 120.0 L987.0 120.0" />
       <path class="rdone" id="rdone" d="M13.0 495.0 L130.0 495.0 Q147.0 495.0 154.0 479.5 L174.0 435.5 Q181.0 420.0 198.0 420.0 L298.0 420.0 Q315.0 420.0 322.0 404.5 L342.0 360.5 Q349.0 345.0 366.0 345.0 L466.0 345.0 Q483.0 345.0 490.0 329.5 L510.0 285.5 Q517.0 270.0 534.0 270.0 L634.0 270.0 Q651.0 270.0 658.0 254.5 L678.0 210.5 Q685.0 195.0 702.0 195.0 L802.0 195.0 Q819.0 195.0 826.0 179.5 L846.0 135.5 Q853.0 120.0 870.0 120.0 L987.0 120.0" />
-      <g class="pset" data-i="0" transform="translate(80,495)"><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
-      <g class="pset" data-i="1" transform="translate(248,420)"><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
-      <g class="pset" data-i="2" transform="translate(416,345)"><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
-      <g class="pset" data-i="3" transform="translate(584,270)"><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
-      <g class="pset" data-i="4" transform="translate(752,195)"><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
-      <g class="pset" data-i="5" transform="translate(920,120)"><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
+      <g class="pset" data-i="0" transform="translate(80,495)"><circle class="phit" r="24" fill="transparent"/><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
+      <g class="pset" data-i="1" transform="translate(248,420)"><circle class="phit" r="24" fill="transparent"/><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
+      <g class="pset" data-i="2" transform="translate(416,345)"><circle class="phit" r="24" fill="transparent"/><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
+      <g class="pset" data-i="3" transform="translate(584,270)"><circle class="phit" r="24" fill="transparent"/><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
+      <g class="pset" data-i="4" transform="translate(752,195)"><circle class="phit" r="24" fill="transparent"/><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
+      <g class="pset" data-i="5" transform="translate(920,120)"><circle class="phit" r="24" fill="transparent"/><circle class="phalo" r="15"/><polygon class="ppin" points="0,-9 8,-4.5 8,4.5 0,9 -8,4.5 -8,-4.5"/></g>
       <g id="walker" class="walker">
         <g id="wbody">
           <line id="wl1" class="wk" x1="0" y1="-18" x2="0" y2="0"/>
@@ -1787,11 +1788,12 @@
     raf = requestAnimationFrame(frame);
   }
 
-  /* ---- the road: a figure walks the steps, one milestone at a time ---- */
+  /* ---- the road: a figure walks it, laid out across on wide screens and down on narrow ---- */
   (function(){
     var road = document.getElementById("road");
     if (!road) return;
-    var box  = document.getElementById("roadbox"),
+    var svg  = road.querySelector(".roadsvg"),
+        base = road.querySelector(".rbase"),
         path = document.getElementById("rdone"),
         man  = document.getElementById("walker"),
         body = document.getElementById("wbody"),
@@ -1799,25 +1801,71 @@
                 l1:document.getElementById("wl1"), l2:document.getElementById("wl2")},
         stops = [].slice.call(road.querySelectorAll(".rstop")),
         psets = [].slice.call(road.querySelectorAll(".pset"));
-    if (!path || !man) return;
+    if (!path || !man || stops.length !== 6) return;
 
-    var L = path.getTotalLength();
-    path.style.strokeDasharray = L;
-    path.style.strokeDashoffset = L;
-
-    var at = stops.map(function(st){
-      var sx = parseFloat(st.style.left) / 100 * 1000,
-          sy = parseFloat(st.style.top) / 100 * 500,
-          best = 0, bd = 1e9;
-      for (var l = 0; l <= L; l += 3) {
-        var p = path.getPointAtLength(l);
-        var dd = (p.x - sx) * (p.x - sx) + (p.y - sy) * (p.y - sy);
-        if (dd < bd) { bd = dd; best = l; }
+    /* ---- the two layouts ---- */
+    function rounded(p, r){
+      var d = ["M" + p[0][0] + " " + p[0][1]];
+      for (var i = 1; i < p.length - 1; i++) {
+        var a = p[i-1], b = p[i], c = p[i+1];
+        var v1 = [a[0]-b[0], a[1]-b[1]], v2 = [c[0]-b[0], c[1]-b[1]];
+        var l1 = Math.hypot(v1[0], v1[1]), l2 = Math.hypot(v2[0], v2[1]);
+        var k = Math.min(r, l1/2, l2/2);
+        d.push("L" + (b[0]+v1[0]/l1*k).toFixed(1) + " " + (b[1]+v1[1]/l1*k).toFixed(1));
+        d.push("Q" + b[0] + " " + b[1] + " " +
+               (b[0]+v2[0]/l2*k).toFixed(1) + " " + (b[1]+v2[1]/l2*k).toFixed(1));
       }
-      return best;
-    });
+      d.push("L" + p[p.length-1][0] + " " + p[p.length-1][1]);
+      return d.join(" ");
+    }
+    function wide(){                       // stairs climbing to the right
+      var nx = [], ny = [], pts = [], i;
+      for (i = 0; i < 6; i++) { nx.push(80 + i*168); ny.push(495 - i*75); }
+      for (i = 0; i < 6; i++) { pts.push([nx[i]-67, ny[i]]); pts.push([nx[i]+67, ny[i]]); }
+      pts[0] = [13,495]; pts[pts.length-1] = [987,120];
+      return {w:1000, h:540, nx:nx, ny:ny, d:rounded(pts,17)};
+    }
+    function narrow(){                     // a trail winding down the left
+      var nx = [], ny = [], i;
+      for (i = 0; i < 6; i++) { nx.push(i % 2 ? 132 : 52); ny.push(55 + i*150); }
+      var d = "M" + nx[0] + " " + ny[0];
+      for (i = 1; i < 6; i++) {
+        var my = (ny[i-1] + ny[i]) / 2;
+        d += " C" + nx[i-1] + " " + my + " " + nx[i] + " " + my + " " + nx[i] + " " + ny[i];
+      }
+      return {w:360, h:865, nx:nx, ny:ny, d:d};
+    }
 
-    var phase = 0;                      // gait phase, advanced by distance walked
+    var G, VW, VH, L, at = [], cur = 0, idx = 0, raf = null, timer = null, phase = 0;
+
+    function layout(){
+      var small = innerWidth <= 760;
+      G = small ? narrow() : wide();
+      VW = G.w; VH = G.h;
+      road.classList.toggle("narrow", small);
+      svg.setAttribute("viewBox", "0 0 " + VW + " " + VH);
+      base.setAttribute("d", G.d);
+      path.setAttribute("d", G.d);
+      for (var i = 0; i < 6; i++) {
+        psets[i].setAttribute("transform", "translate(" + G.nx[i] + "," + G.ny[i] + ")");
+        stops[i].style.left = (G.nx[i] / VW * 100).toFixed(3) + "%";
+        stops[i].style.top  = (G.ny[i] / VH * 100).toFixed(3) + "%";
+      }
+      L = path.getTotalLength();
+      path.style.strokeDasharray = L;
+      at = G.nx.map(function(x, i){
+        var sy = G.ny[i], best = 0, bd = 1e9;
+        for (var l = 0; l <= L; l += 3) {
+          var p = path.getPointAtLength(l);
+          var dd = (p.x - x) * (p.x - x) + (p.y - sy) * (p.y - sy);
+          if (dd < bd) { bd = dd; best = l; }
+        }
+        return best;
+      });
+      cur = at[Math.min(idx, 5)];
+      place(cur, false);
+    }
+
     function place(len, moving){
       path.style.strokeDashoffset = L - len;
       var p = path.getPointAtLength(Math.max(0, Math.min(L, len)));
@@ -1832,18 +1880,14 @@
       for (var i = 0; i < stops.length; i++) {
         var lit = len >= at[i] - 4;
         stops[i].classList.toggle("on", lit);
-        if (psets[i]) {                        // inline styles: SVG class toggling is unreliable
-          psets[i].firstChild.style.opacity = lit ? "1" : "0";
-          psets[i].lastChild.style.fill = lit ? "var(--mint)" : "";
+        if (psets[i]) {
+          var halo = psets[i].querySelector(".phalo"), pin = psets[i].querySelector(".ppin");
+          if (halo) halo.style.opacity = lit ? "1" : "0";
+          if (pin) pin.style.fill = lit ? "var(--mint)" : "";
         }
-      }
-      if (box.scrollWidth > box.clientWidth + 4) {          // narrow screens: keep up with him
-        var k = inner.offsetWidth / 1000;
-        box.scrollLeft = Math.max(0, p.x * k - box.clientWidth / 2);
       }
     }
 
-    var cur = 0, raf = null, timer = null, idx = 0;
     function step(to, after){
       cancelAnimationFrame(raf);
       var from = cur, dist = Math.abs(to - from);
@@ -1851,7 +1895,7 @@
       var span = Math.max(520, dist * 4.2), t0 = performance.now();
       (function tick(now){
         var k = Math.min(1, (now - t0) / span);
-        var e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;   // ease in-out
+        var e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         var nx = from + (to - from) * e;
         phase += Math.abs(nx - cur) * 0.085;
         cur = nx;
@@ -1860,7 +1904,6 @@
         else if (after) after();
       })(performance.now());
     }
-
     function walkTo(i, auto){
       clearTimeout(timer);
       idx = i;
@@ -1869,11 +1912,22 @@
       } : null);
     }
 
-    cur = at[0]; place(at[0], false);   // he starts standing on step one
+    layout();
+    idx = 0; cur = at[0]; place(at[0], false);   // he starts standing on step one
+
     stops.forEach(function(st, i){
-      function go(){ clearTimeout(timer); road.classList.add("go"); walkTo(i, false); }
+      function go(e){ e.preventDefault(); clearTimeout(timer); road.classList.add("go"); walkTo(i, false); }
       st.querySelector(".rlbl").addEventListener("click", go);
       if (psets[i]) psets[i].addEventListener("click", go);
+    });
+
+    var rt;
+    addEventListener("resize", function(){
+      clearTimeout(rt);
+      rt = setTimeout(function(){
+        var small = innerWidth <= 760;
+        if (small !== road.classList.contains("narrow")) layout();
+      }, 180);
     });
 
     if (reduce) { road.classList.add("go"); cur = L; place(L, false); return; }
@@ -1894,17 +1948,9 @@
     addEventListener("hashchange", function(){
       if (location.hash === "#about") setTimeout(kick, 420);
     });
-    setTimeout(function(){
+    setTimeout(function(){                       // never leave the route dark
       if (!started && road.getBoundingClientRect().top < innerHeight * 1.6) kick();
     }, 10000);
-  })();
-
-  /* ---- the laser-eyes note: tap to keep it open on a touch screen ---- */
-  (function(){
-    var h = document.querySelector(".lashint"), b = h && h.querySelector(".lasinfo");
-    if (!b) return;
-    b.addEventListener("click", function(e){ e.stopPropagation(); h.classList.toggle("open"); });
-    addEventListener("click", function(){ h.classList.remove("open"); });
   })();
 
   /* ---- channel chips: they ring on their own until you take over ---- */
