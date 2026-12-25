@@ -1169,7 +1169,20 @@
   .footstrip .sti b{color:var(--hero);font-size:clamp(18px,2vw,23px)}
   .footstrip .sti:nth-child(3n) b{color:var(--mint)}
   .footstrip .sti:nth-child(3n+2) b{color:var(--gold)}
-  footer{margin-top:0;width:100%;border-top:1px solid var(--line);padding:22px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+  footer{margin-top:0;width:100%;border-top:1px solid var(--line);padding:26px 0 46px;
+    display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap}
+  .cico{width:48px;height:48px;padding:0;border:1px solid var(--line);background:var(--surface);
+    border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--mint);
+    transition:border-color .25s,background .25s,transform .25s}
+  .cico:hover,.cico:focus-visible{border-color:var(--mint);background:var(--raise);transform:translateY(-3px)}
+  .cico img{width:25px;height:25px;display:block}
+  .cico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+  .telw{display:inline-flex;align-items:center;gap:12px}
+  .telnum{font-family:var(--mono);font-size:13px;letter-spacing:.05em;color:var(--hero);
+    text-decoration:none;border-bottom:1px solid var(--edge);transition:color .2s,border-color .2s}
+  .telnum:hover{color:var(--mint);border-color:var(--mint)}
+  @media (prefers-reduced-motion:reduce){.cico{transition:none}}
   @media (max-width:720px){.cbox{padding:34px 24px}.edu{grid-template-columns:1fr}#cv-education{padding:68px 0 0}}
 </style>
 <section class="wrap" id="cv-education">
@@ -1312,7 +1325,7 @@
 <div class="stats footstrip" aria-hidden="true">
     <div class="sttrack" data-rep="4"><span class="sti"><b>Taras Vdovych</b></span><span class="sti"><b>SMM Lead</b></span><span class="sti"><b>Crypto · Web3 · iGaming</b></span><span class="sti"><b>Telegram-first growth</b></span><span class="sti"><b>Lviv, Ukraine · Remote</b></span><span class="sti"><b>Ukrainian · English</b></span><span class="sti"><b>@step_inside</b></span></div>
   </div>
-  <div class="wrap"><footer><span>Taras Vdovych · SMM Lead</span><span>Ukrainian · English</span><span>Lviv, Ukraine · Remote</span></footer></div>
+  <div class="wrap"><footer><a class="cico" href="https://linkedin.com/in/taras-vdovych-bb0b96185" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="s/linkedin.webp" alt="" width="25" height="25" loading="lazy" decoding="async"></a><a class="cico" href="https://t.me/step_inside" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="s/telegram.webp" alt="" width="25" height="25" loading="lazy" decoding="async"></a><a class="cico" href="mailto:step666inside@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a><span class="telw"><button class="cico" id="telBtn" type="button" aria-expanded="false" aria-label="Show phone number"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 11a12.4 12.4 0 0 0 5.4 5.4l1.9-1.9a1.1 1.1 0 0 1 1.1-.26c1.1.36 2.3.56 3.5.56a1.1 1.1 0 0 1 1.1 1.1v3.1a1.1 1.1 0 0 1-1.1 1.1A17.4 17.4 0 0 1 2 2.9a1.1 1.1 0 0 1 1.1-1.1h3.1a1.1 1.1 0 0 1 1.1 1.1c0 1.2.2 2.4.56 3.5a1.1 1.1 0 0 1-.27 1.1z"/></svg></button><a class="telnum" id="telLink" hidden></a></span></footer></div>
 
 
 <script>
@@ -2428,6 +2441,24 @@
       if (!queued) { queued = true; requestAnimationFrame(frame); }
     }, {passive:true});
     addEventListener("pointerleave", function(){ document.body.classList.remove("lit"); });
+  }
+
+  /* the number is put together on click, so it never sits in the markup for a harvester */
+  var telBtn = document.getElementById("telBtn"), telLink = document.getElementById("telLink");
+  if (telBtn && telLink) {
+    telBtn.addEventListener("click", function(){
+      var shown = !telLink.hidden;
+      if (shown) {
+        telLink.hidden = true; telLink.removeAttribute("href"); telLink.textContent = "";
+      } else {
+        var p = ["380", "73", "315", "7160"];
+        telLink.href = "tel:+" + p.join("");
+        telLink.textContent = "+" + p[0] + " " + p[1] + " " + p[2] + " " + p[3];
+        telLink.hidden = false;
+      }
+      telBtn.setAttribute("aria-expanded", shown ? "false" : "true");
+      telBtn.setAttribute("aria-label", shown ? "Show phone number" : "Hide phone number");
+    });
   }
 
   onScroll();
