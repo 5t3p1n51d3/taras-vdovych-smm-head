@@ -423,10 +423,6 @@
   .rail a.active .dash{width:34px;height:2px}
   @media (max-width:1040px){.rail{display:none}}
 
-  #curmode svg{display:none;width:17px;height:17px}
-  body[data-cur="gear"]  #curmode .i-gear{display:block}
-  body[data-cur="field"] #curmode .i-wave{display:block}
-  body[data-cur="off"]   #curmode .i-none{display:block}
   .tgl{display:grid;place-items:center;width:34px;height:34px;background:var(--surface);border:1px solid var(--edge);color:var(--mute);cursor:pointer;transition:color .25s,border-color .25s,transform .25s}
   .tgl:hover{color:var(--mint);border-color:var(--mint);transform:translateY(-1px)}
   .tgl svg{width:16px;height:16px;display:none}
@@ -449,11 +445,6 @@
   </div>
   <div class="nav-right">
   <button class="tgl burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  <button class="tgl" id="curmode" type="button" aria-label="Cursor effect" title="Cursor effect">
-    <svg class="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5.4 2.6 18.9 12.3 12.2 12.9 15.6 19.7 13.0 20.9 9.6 14.1 5.4 18.1 Z"/></svg>
-    <svg class="i-wave" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M5.4 2.6 18.9 12.3 12.2 12.9 15.6 19.7 13.0 20.9 9.6 14.1 5.4 18.1 Z"/></svg>
-    <svg class="i-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5.4 2.6 18.9 12.3 12.2 12.9 15.6 19.7 13.0 20.9 9.6 14.1 5.4 18.1 Z"/><path d="M3.1 20.9 20.9 3.1"/></svg>
-  </button>
   <button class="tgl" id="theme" type="button" aria-label="Switch colour theme">
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
     <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8z"/></svg>
@@ -1592,14 +1583,6 @@
     var scrollY = 0, lastY = 0, surge = 0, t0 = performance.now(), raf = null;
     var CUR_R = 30;                                  // radius of the cursor gear
     var cur = {x:-9e9, y:-9e9, spin:0, lastSpin:0, ang:0, d:0, on:false};
-    var MODE = load("curMode") || "gear";          // gear | field | off
-    function applyMode(){ document.body.setAttribute("data-cur", MODE); store("curMode", MODE); }
-    applyMode();
-    var mbtn = document.getElementById("curmode");
-    if (mbtn) mbtn.addEventListener("click", function(){
-      MODE = MODE === "gear" ? "field" : MODE === "field" ? "off" : "gear";
-      applyMode();
-    });
     addEventListener("pointermove", function(e){
       if (cur.on) {
         var dx = e.clientX - cur.x, dy = e.clientY - cur.y;
@@ -1699,15 +1682,9 @@
           var ang = g.dir * (scrollY * 1.15 / g.R + T * 0.07) + g.ph;
 
           var tx = 0, ty = 0;
-          if (cur.on && MODE !== "off") {
+          if (cur.on) {
             var dx = g.x - cur.x, dy = gy - cur.y, dd = Math.hypot(dx, dy) || 1;
-            if (MODE === "field") {
-              var reach = g.R + 190;
-              if (dd < reach) {
-                var push = (1 - dd / reach); push *= push * (70 + g.R * 0.35);
-                tx = dx / dd * push; ty = dy / dd * push;
-              }
-            } else {
+            {
               // the cursor gear drives whatever it rolls past
               var near = Math.max(0, 1 - dd / (g.R + 240));
               g.boost += (near - g.boost) * .12;
@@ -1743,17 +1720,12 @@
       for (var d = 0; d < dust.length; d++) {
         var p = dust[d], py = wrapY(p.y, p.par);
         var ptx = 0, pty = 0;
-        if (cur.on && MODE === "field") {
-          var pdx = p.x - cur.x, pdy = py - cur.y, pdd = Math.hypot(pdx, pdy) || 1;
-          if (pdd < 200) { var pp = (1 - pdd / 200); pp *= pp * 120;
-                           ptx = pdx / pdd * pp; pty = pdy / pdd * pp; }
-        }
         p.ox += (ptx - p.ox) * .1; p.oy += (pty - p.oy) * .1;
         bx.globalAlpha = p.a * (.4 + .6 * Math.abs(Math.sin(T * p.sp + p.ph))) * (.6 + surge * .6);
         bx.fillStyle = "rgba(" + p.ink + ",1)";
         bx.beginPath(); bx.arc(p.x + p.ox, py + p.oy, p.r, 0, 6.2832); bx.fill();
       }
-      if (MODE === "gear" && cur.on) {
+      if (cur.on) {
         bx.globalAlpha = .5;
         bx.strokeStyle = "rgba(" + INK[0] + ",1)"; bx.lineWidth = 1.6;
         gearPath(cur.x, cur.y, CUR_R, 12, cur.ang);
