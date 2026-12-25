@@ -73,7 +73,7 @@
     --vmint:#00C98D; --vgold:#FFB224; --onvivid:#05231A; --markA:.95;
     --ink:#0B1210; --mute:#4B5A56; --dim:#41514C; --hero:#223531;
     --onaccent:#FFFFFF; --edge:#8A9693; --navbg:rgba(255,255,255,.9); --glass:rgba(255,255,255,.72);
-    --node:0,201,141; --node2:255,178,36; --nodeA:.5;
+    --node:0,110,78; --node2:138,92,0; --node3:165,22,48; --nodeA:.9; --fieldA:2.8;
     --display:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;
     --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
@@ -86,7 +86,7 @@
       --ink:#E9F4F0; --mute:#86A49A; --dim:#44917A; --hero:#BFD5CE;
       --vmint:#3DE0AE; --vgold:#F2B544; --onvivid:#04120E; --markA:.6;
       --onaccent:#04120E; --edge:#2B6956; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
-      --node:61,224,174; --node2:242,181,68; --nodeA:.75;
+      --node:61,224,174; --node2:242,181,68; --node3:206,51,70; --nodeA:.75; --fieldA:1;
       color-scheme:dark;
     }
   }
@@ -96,7 +96,7 @@
     --ink:#E9F4F0; --mute:#86A49A; --dim:#44917A; --hero:#BFD5CE;
     --vmint:#3DE0AE; --vgold:#F2B544; --onvivid:#04120E; --markA:.6;
       --onaccent:#04120E; --edge:#2B6956; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
-    --node:61,224,174; --node2:242,181,68; --nodeA:.75;
+    --node:61,224,174; --node2:242,181,68; --node3:206,51,70; --nodeA:.75; --fieldA:1;
     color-scheme:dark;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -761,7 +761,7 @@
   .gsub .how{color:var(--mute);letter-spacing:.04em;text-transform:none;font-size:11.5px}
 
   /* reel — auto-scrolling strip with dock magnification */
-  .dock{overflow:hidden;padding:46px 0 64px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .dock{overflow:hidden;padding:46px 0 64px}
   .dockTrack{display:flex;gap:18px;width:max-content;align-items:flex-end;animation:dockslide 86s linear infinite}
   .dock.hold .dockTrack{animation-play-state:paused}
   @keyframes dockslide{to{transform:translateX(-50%)}}
@@ -1600,10 +1600,12 @@
 
     function palette(){
       var cs = getComputedStyle(document.documentElement);
+      FIELD = parseFloat(cs.getPropertyValue("--fieldA")) || 1;
       return [(cs.getPropertyValue("--node")  || "11,122,94").trim(),
               (cs.getPropertyValue("--node2") || "150,104,10").trim(),
-              "206,51,70"];
+              (cs.getPropertyValue("--node3") || "206,51,70").trim()];
     }
+    var FIELD = 1;
     var INK = palette();
     function rnd(a,b){ return a + Math.random() * (b - a); }
     function pick(a){ return a[(Math.random() * a.length) | 0]; }
@@ -1699,17 +1701,17 @@
           ang += g.extra;
           var gx = g.x + g.ox; gy += g.oy;
 
-          bx.globalAlpha = tr.a * (.75 + surge * .6);
+          bx.globalAlpha = tr.a * FIELD * (.75 + surge * .6);
           bx.strokeStyle = "rgba(" + g.ink + ",1)";
           bx.lineWidth = tr.lw;
           gearPath(gx, gy, g.R, g.N, ang);
           bx.stroke();
 
-          bx.globalAlpha = tr.a * .35;
+          bx.globalAlpha = tr.a * FIELD * .35;
           bx.beginPath(); bx.arc(gx, gy, g.R * 0.27, 0, 6.2832); bx.stroke();
           bx.beginPath(); bx.arc(gx, gy, g.R * 0.1, 0, 6.2832); bx.stroke();
 
-          bx.globalAlpha = tr.a * .5;                       // spokes
+          bx.globalAlpha = tr.a * FIELD * .5;                       // spokes
           var sp = g.N > 26 ? 6 : 4;
           bx.beginPath();
           for (var k = 0; k < sp; k++) {
@@ -1725,7 +1727,7 @@
         var p = dust[d], py = wrapY(p.y, p.par);
         var ptx = 0, pty = 0;
         p.ox += (ptx - p.ox) * .1; p.oy += (pty - p.oy) * .1;
-        bx.globalAlpha = p.a * (.4 + .6 * Math.abs(Math.sin(T * p.sp + p.ph))) * (.6 + surge * .6);
+        bx.globalAlpha = p.a * FIELD * (.4 + .6 * Math.abs(Math.sin(T * p.sp + p.ph))) * (.6 + surge * .6);
         bx.fillStyle = "rgba(" + p.ink + ",1)";
         bx.beginPath(); bx.arc(p.x + p.ox, py + p.oy, p.r, 0, 6.2832); bx.fill();
       }
