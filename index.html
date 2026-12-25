@@ -169,8 +169,12 @@
     .pname{font-size:13px}.pkind{font-size:9.5px}}
 
   /* micro-captions need a surface under them, or on white they read as pencil marks */
-  .shint,.pnote,.roadnote,.mosfoot,.gsub{background:var(--raise);border:1px solid var(--line);
-    width:fit-content;max-width:100%;font-weight:600}
+  .shint,.pnote,.roadnote,.mosfoot,.gsub,.gfoot,.hint,.kit dt{background:var(--raise);
+    border:1px solid var(--line);width:fit-content;max-width:100%;font-weight:600}
+  .gfoot{border-radius:10px;padding:7px 13px;margin-top:10px}
+  .gbar .gfoot{margin:0}
+  .hint{display:inline-block;border-radius:10px;padding:7px 13px}
+  .kit dt{border-radius:999px;padding:5px 12px;margin-top:2px}
   .shint,.roadnote{border-radius:999px;padding:7px 17px;margin-inline:auto}
   .pnote{border-radius:999px;padding:7px 17px;margin-inline:auto}
   .mosfoot{border-radius:10px;padding:8px 14px;margin-top:10px}
@@ -372,7 +376,13 @@
   .menu a:hover{color:var(--ink)}
   .menu a.active{color:var(--mint)}
   .menu a.active::after,.menu a:hover::after{transform:scaleX(1)}
-  .view{display:none}
+  .view{display:none;position:relative}
+  .view.on{display:block}
+  /* the gaps between blocks used to let the gear field through as a slit */
+  .view::before{content:"";position:absolute;top:0;bottom:0;left:0;right:0;
+    width:min(1120px,100% - 40px);margin-inline:auto;background:var(--panel);
+    pointer-events:none;z-index:0}
+  .view > *{position:relative;z-index:1}
   .view.on{display:block}
   body:not(.on-cv) .rail{display:none}
   .soon{border:1px dashed var(--line);background:var(--surface);padding:40px 34px;max-width:70ch}
@@ -436,7 +446,7 @@
   .rail a.active .dash{width:34px;height:2px}
   @media (max-width:1040px){.rail{display:none}}
 
-  .tgl{display:grid;place-items:center;width:34px;height:34px;background:var(--surface);border:1px solid var(--edge);color:var(--mute);cursor:pointer;transition:color .25s,border-color .25s,transform .25s}
+  .tgl{display:grid;place-items:center;width:34px;height:34px;background:var(--raise);border:1px solid var(--mint);color:var(--mint);cursor:pointer;transition:color .25s,border-color .25s,transform .25s}
   .tgl:hover{color:var(--mint);border-color:var(--mint);transform:translateY(-1px)}
   .tgl svg{width:16px;height:16px;display:none}
   :root[data-theme="dark"] .tgl .i-sun{display:block}
@@ -478,7 +488,7 @@
   .hero p.lede b{color:var(--ink);font-weight:600}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
   .btn .dl{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:2px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);transition:transform .22s,border-color .22s,color .22s,box-shadow .22s}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:2px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--mint);color:var(--mint);background:var(--raise);transition:transform .22s,border-color .22s,color .22s,box-shadow .22s,background .22s}
   .btn:hover{transform:translateY(-2px);border-color:var(--mint);color:var(--mint);box-shadow:0 8px 28px -14px var(--mint)}
   .btn.primary{background:var(--vmint);color:var(--onvivid);border-color:var(--vmint);font-weight:600}
   .btn.primary:hover{color:var(--onaccent);box-shadow:0 10px 34px -12px var(--mint)}
@@ -1127,7 +1137,7 @@
 
 <!-- ───────── toolkit ───────── -->
 <style>
-  .marq{margin:0 0 30px;overflow:hidden;border-block:1px solid var(--line);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+  .marq{margin:0 0 30px;overflow:hidden;border-block:1px solid var(--line);padding:14px 0}
   .track{display:flex;gap:40px;width:max-content;animation:slide 32s linear infinite}
   .marq:hover .track{animation-play-state:paused}
   @keyframes slide{to{transform:translateX(-50%)}}
@@ -1139,7 +1149,7 @@
   .kit dd{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
   .kit dd span{font-size:13px;color:var(--hero);border:1px solid var(--line);background:var(--surface);padding:5px 11px;transition:border-color .25s,color .25s}
   .kit dd span:hover{border-color:var(--mint);color:var(--mint)}
-  @media (max-width:720px){.kit{grid-template-columns:minmax(0,1fr);gap:6px 0}.kit dt{padding-top:14px}}
+  @media (max-width:720px){.kit{grid-template-columns:minmax(0,1fr);gap:6px 0}.kit dt{margin-top:14px}}
 </style>
 <section class="block wrap" id="cv-toolkit">
   <div class="head rv shut"><span class="hexmark"></span><h2>Toolkit</h2><span class="rule"></span><button class="fold" type="button" aria-expanded="false" aria-controls="sec-toolkit" aria-label="Expand section"><i></i></button></div>
@@ -1178,7 +1188,7 @@
   .footstrip .sti:nth-child(3n+2) b{color:var(--gold)}
   footer{margin-top:0;width:100%;border-top:1px solid var(--line);padding:26px 0 46px;
     display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap}
-  .cico{width:48px;height:48px;padding:0;border:1px solid var(--line);background:var(--surface);
+  .cico{width:48px;height:48px;padding:0;border:1px solid var(--mint);background:var(--raise);
     border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--mint);
     transition:border-color .25s,background .25s,transform .25s}
   .cico:hover,.cico:focus-visible{border-color:var(--mint);background:var(--raise);transform:translateY(-3px)}
