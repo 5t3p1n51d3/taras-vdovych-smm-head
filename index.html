@@ -2296,6 +2296,52 @@
         stop(playing);
       });
     }
+    /* touch: the clips nearest the middle of the screen play themselves, two at a time */
+    else if (!reduce && !(navigator.connection && navigator.connection.saveData)
+             && "IntersectionObserver" in window) {
+      var LIVE = 2, queued2 = false;
+      function kill(t){
+        var v = t.querySelector("video");
+        if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
+        t.classList.add("idle");
+      }
+      function run(t){
+        var v = t.querySelector("video");
+        if (!v) {
+          v = document.createElement("video");
+          v.src = t.dataset.clip;
+          v.loop = true; v.muted = true; v.playsInline = true;
+          v.setAttribute("playsinline", ""); v.setAttribute("muted", "");
+          v.setAttribute("disablepictureinpicture", "");
+          t.appendChild(v);
+        }
+        v.play().then(function(){ t.classList.remove("idle"); })
+                .catch(function(){ t.classList.add("idle"); });
+      }
+      function killAll(){ mtiles.forEach(function(t){ if (t.querySelector("video")) kill(t); }); }
+      function pick(){
+        queued2 = false;
+        if (document.hidden || !mos.offsetParent) { killAll(); return; }   // tab or view is away
+        var mid = innerHeight / 2, want = [];
+        mtiles.forEach(function(t){
+          var r = t.getBoundingClientRect();
+          if (r.bottom < 40 || r.top > innerHeight - 40) return;           // needs to be properly on screen
+          want.push({t: t, d: Math.abs(r.top + r.height / 2 - mid)});
+        });
+        want.sort(function(a, b){ return a.d - b.d; });
+        var keep = want.slice(0, LIVE).map(function(x){ return x.t; });
+        mtiles.forEach(function(t){
+          if (keep.indexOf(t) < 0 && t.querySelector("video")) kill(t);
+        });
+        keep.forEach(run);
+      }
+      function queue2(){ if (!queued2) { queued2 = true; requestAnimationFrame(pick); } }
+      addEventListener("scroll", queue2, {passive:true});
+      addEventListener("resize", queue2, {passive:true});
+      addEventListener("hashchange", queue2);
+      addEventListener("visibilitychange", queue2);
+      queue2();
+    }
   }
 
   /* second reel — the model set */
