@@ -72,7 +72,7 @@
     --mint:#007A56; --gold:#8F6100; --ember:#CE1B3C;
     --vmint:#00C98D; --vgold:#FFB224; --onvivid:#05231A; --markA:.95;
     --ink:#0B1210; --mute:#3F4E4A; --dim:#33423D; --hero:#1E302C;
-    --onaccent:#FFFFFF; --edge:#8A9693; --navbg:rgba(255,255,255,.9); --glass:rgba(255,255,255,.72);
+    --onaccent:#FFFFFF; --edge:#8A9693; --veil:rgba(255,255,255,.95); --navbg:rgba(255,255,255,.9); --glass:rgba(255,255,255,.72);
     --node:0,148,104; --node2:178,118,0; --node3:200,30,66; --nodeA:.9; --fieldA:2.3; --fieldF:.5;
     --display:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;
     --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
@@ -85,7 +85,7 @@
       --mint:#3DE0AE; --gold:#F2B544; --ember:#FF5466;
       --ink:#E9F4F0; --mute:#86A49A; --dim:#44917A; --hero:#BFD5CE;
       --vmint:#3DE0AE; --vgold:#F2B544; --onvivid:#04120E; --markA:.6;
-      --onaccent:#04120E; --edge:#2B6956; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
+      --onaccent:#04120E; --edge:#2B6956; --veil:transparent; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
       --node:61,224,174; --node2:242,181,68; --node3:206,51,70; --nodeA:.75; --fieldA:1; --fieldF:0;
       color-scheme:dark;
     }
@@ -95,7 +95,7 @@
     --mint:#3DE0AE; --gold:#F2B544; --ember:#FF5466;
     --ink:#E9F4F0; --mute:#86A49A; --dim:#44917A; --hero:#BFD5CE;
     --vmint:#3DE0AE; --vgold:#F2B544; --onvivid:#04120E; --markA:.6;
-      --onaccent:#04120E; --edge:#2B6956; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
+      --onaccent:#04120E; --edge:#2B6956; --veil:transparent; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
     --node:61,224,174; --node2:242,181,68; --node3:206,51,70; --nodeA:.75; --fieldA:1; --fieldF:0;
     color-scheme:dark;
   }
@@ -480,6 +480,11 @@
   #field{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
   header::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,transparent 0%,var(--void) 78%);pointer-events:none}
   .hero{position:relative;z-index:2;display:grid;grid-template-columns:1.45fr .85fr;gap:48px;align-items:center}
+  /* the field must never run under the headline: a veil that fades out before the photo */
+  .hero > div:first-child{position:relative}
+  .hero > div:first-child::before{content:"";position:absolute;z-index:-1;pointer-events:none;
+    top:-30px;bottom:-30px;left:-32px;right:-96px;
+    background:linear-gradient(90deg,var(--veil) 0%,var(--veil) 68%,transparent 100%)}
   .hero h1{font-size:clamp(42px,7.4vw,86px);font-weight:700;letter-spacing:-.025em;margin:14px 0 0}
   .typed{font-family:var(--mono);font-size:clamp(14px,1.9vw,19px);color:var(--gold);margin-top:16px;min-height:1.6em}
   .caret{display:inline-block;width:9px;background:var(--vgold);animation:blink 1.05s steps(1) infinite;margin-left:2px}
