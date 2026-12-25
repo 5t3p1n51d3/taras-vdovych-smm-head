@@ -68,10 +68,10 @@
   :root{
     /* light */
     /* white page, neutral greys; colour comes from the vivid marks, never from a tint */
-    --void:#FFFFFF; --panel:rgba(255,255,255,.97); --surface:#FFFFFF; --raise:#F8FAF9; --line:#D7DDDB;
-    --mint:#00835D; --gold:#9A6800; --ember:#D81E40;
+    --void:#FFFFFF; --panel:rgba(255,255,255,.97); --surface:#FFFFFF; --raise:#F1F5F3; --line:#C3CCC9;
+    --mint:#007A56; --gold:#8F6100; --ember:#CE1B3C;
     --vmint:#00C98D; --vgold:#FFB224; --onvivid:#05231A; --markA:.95;
-    --ink:#0B1210; --mute:#4B5A56; --dim:#41514C; --hero:#223531;
+    --ink:#0B1210; --mute:#3F4E4A; --dim:#33423D; --hero:#1E302C;
     --onaccent:#FFFFFF; --edge:#8A9693; --navbg:rgba(255,255,255,.9); --glass:rgba(255,255,255,.72);
     --node:0,110,78; --node2:138,92,0; --node3:165,22,48; --nodeA:.9; --fieldA:2.8;
     --display:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;
@@ -167,6 +167,15 @@
     letter-spacing:.08em;color:var(--dim)}
   @media (max-width:520px){.pgrid{grid-template-columns:repeat(2,1fr);gap:13px}
     .pname{font-size:13px}.pkind{font-size:9.5px}}
+
+  /* micro-captions need a surface under them, or on white they read as pencil marks */
+  .shint,.pnote,.roadnote,.mosfoot,.gsub{background:var(--raise);border:1px solid var(--line);
+    width:fit-content;max-width:100%;font-weight:600}
+  .shint,.roadnote{border-radius:999px;padding:7px 17px;margin-inline:auto}
+  .pnote{border-radius:999px;padding:7px 17px;margin-inline:auto}
+  .mosfoot{border-radius:10px;padding:8px 14px;margin-top:10px}
+  .gsub{border-radius:10px;padding:9px 15px}
+  .shint,.roadnote,.pnote,.mosfoot{color:var(--dim)}
   /* ---------- channel chips with comic thought bubbles ---------- */
   .shint{margin-top:18px;text-align:center;font-family:var(--mono);font-size:11px;
     letter-spacing:.09em;color:var(--dim)}
@@ -325,7 +334,7 @@
 
   @media (prefers-reduced-motion:reduce){#bgfx{display:none}#bgaura i{animation:none;opacity:.3}}
 
-  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint)}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);font-weight:600}
   :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:4px}
   .pend{opacity:0;transform:translateY(18px)}
   .pend.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
