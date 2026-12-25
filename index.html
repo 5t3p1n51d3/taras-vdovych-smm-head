@@ -1604,7 +1604,7 @@
     var bx = bgfx.getContext("2d", {alpha:true});
     var W = 0, H = 0, DPR = 1, SPAN = 1;
     var trains = [], dust = [];
-    var scrollY = 0, lastY = 0, surge = 0, t0 = performance.now(), raf = null;
+    var scrollY = 0, lastY = 0, surge = 0, spin = 0, t0 = performance.now(), raf = null;
     var CUR_R = 30;                                  // radius of the cursor gear
     var cur = {x:-9e9, y:-9e9, spin:0, lastSpin:0, ang:0, d:0, on:false};
     addEventListener("pointermove", function(e){
@@ -1658,11 +1658,14 @@
       for (var i = 0; i < extra; i++) {
         var p = g[g.length - 1];
         var N2 = 11 + (Math.random() * 22 | 0), R2 = m * N2 / 2, a = rnd(0, 6.283);
+        // teeth sit a quarter pitch off the gear's own angle, so the mate's phase
+        // follows from the line of centres: a tooth of one lands in a gap of the other
+        var ph2 = a + Math.PI + p.N * (a - p.ph) / N2;
         g.push({x: p.x + Math.cos(a) * (p.R + R2), y: p.y + Math.sin(a) * (p.R + R2),
-                N: N2, R: R2, dir: -p.dir, ph: rnd(0, 6.28), ink: pick(INK),
+                N: N2, R: R2, dir: -p.dir, ph: ph2, ink: pick(INK),
                 ox: 0, oy: 0, boost: 0});
       }
-      return {g: g, depth: depth, par: 0.06 + (1 - depth) * 0.42,
+      return {g: g, depth: depth, near: 0, boost: 0, extra: 0, par: 0.06 + (1 - depth) * 0.42,
               a: 0.10 + (1 - depth) * 0.22, lw: 0.8 + (1 - depth) * 1.7};
     }
 
@@ -1692,6 +1695,7 @@
       var vel = Math.abs(scrollY - lastY); lastY = scrollY;
       var target = Math.min(1, vel / 40);
       surge += (target - surge) * (target > surge ? .35 : .04);
+      spin += dt * (11 + surge * 300);     // idle creep, then it winds up under a scroll
       var T = now / 1000;
       cur.d = cur.spin - cur.lastSpin; cur.lastSpin = cur.spin;
       cur.ang = cur.spin / CUR_R;                    // angle = travel / radius
@@ -1701,26 +1705,23 @@
 
       for (var t = 0; t < trains.length; t++) {
         var tr = trains[t];
+        tr.boost += (tr.near - tr.boost) * (tr.near > tr.boost ? .12 : .08);
+        tr.extra = (tr.extra || 0) + tr.boost * cur.d * 2.2;   // the cursor feeds the train arc length
+        tr.near = 0;
         for (var i = 0; i < tr.g.length; i++) {
           var g = tr.g[i];
           var gy = wrapY(g.y, tr.par);
           if (gy < -g.R * 1.6 || gy > H + g.R * 1.6) continue;
-          // rolling on the scroll, plus a slow idle turn so it is never dead
-          var ang = g.dir * (scrollY * 1.15 / g.R + T * 0.07) + g.ph;
+          // every gear of a train turns on the same arc length, which is what meshing means
+          var ang = g.dir * (scrollY * 1.0 + spin + tr.extra) / g.R + g.ph;
 
-          var tx = 0, ty = 0;
           if (cur.on) {
             var dx = g.x - cur.x, dy = gy - cur.y, dd = Math.hypot(dx, dy) || 1;
-            {
-              // the cursor gear drives whatever it rolls past
-              var near = Math.max(0, 1 - dd / (g.R + 240));
-              g.boost += (near - g.boost) * .12;
-            }
-          } else { g.boost += (0 - g.boost) * .08; }
-          g.ox += (tx - g.ox) * .11; g.oy += (ty - g.oy) * .11;
-          g.extra = (g.extra || 0) + g.dir * g.boost * (cur.d / g.R) * 2.4;
-          ang += g.extra;
-          var gx = g.x + g.ox; gy += g.oy;
+            // the cursor gear drives whatever it rolls past
+            var near = Math.max(0, 1 - dd / (g.R + 240));
+            if (near > tr.near) tr.near = near;
+          }
+          var gx = g.x;
 
           bx.globalAlpha = Math.min(1, (tr.a * FIELD + FLOOR) * (.75 + surge * .6));
           bx.strokeStyle = "rgba(" + g.ink + ",1)";
