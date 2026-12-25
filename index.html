@@ -606,29 +606,25 @@
 
 <!-- ───────── stats ───────── -->
 <style>
-  .stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--raise));margin-top:8px}
-  .st{padding:24px 20px;border-right:1px solid var(--line);position:relative}
-  .st:last-child{border-right:none}
-  .st::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--mint)}
-  .st:nth-child(2)::before,.st:nth-child(4)::before{background:var(--gold)}
-  .st .n{font-family:var(--display);font-size:clamp(28px,3.6vw,40px);font-weight:700;color:var(--mint);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .st:nth-child(2) .n,.st:nth-child(4) .n{color:var(--gold)}
-  .st .l{margin-top:6px;font-size:13px;color:var(--mute);line-height:1.45}
-  .st .n,.st .l{transition:opacity .22s ease,transform .3s cubic-bezier(.2,.9,.3,1)}
-  .st .n.word{font-size:clamp(21px,2.5vw,29px);letter-spacing:0}
-  .st.out .n,.st.out .l{opacity:0;transform:translateY(-10px)}
-  .st.down .n,.st.down .l{opacity:0;transform:translateY(10px)}
-  .st.noanim .n,.st.noanim .l{transition:none}
-  @media (prefers-reduced-motion:reduce){.st .n,.st .l{transition:none}}
-  @media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.st{border-bottom:1px solid var(--line)}.st:nth-child(odd){border-right:1px solid var(--line)}.st:nth-child(even){border-right:none}.st:last-child{grid-column:span 2}}
+  .stats{overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--surface),var(--raise));margin-top:8px;padding:19px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .sttrack{display:flex;align-items:baseline;width:max-content;animation:stslide 52s linear infinite}
+  .stats:hover .sttrack,.stats:focus-within .sttrack{animation-play-state:paused}
+  @keyframes stslide{to{transform:translateX(-50%)}}
+  .sti{display:inline-flex;align-items:baseline;gap:10px;white-space:nowrap}
+  .sti b{font-family:var(--display);font-size:clamp(20px,2.3vw,26px);font-weight:700;
+    color:var(--mint);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .sti:nth-child(even) b{color:var(--gold)}
+  .sti i{font-style:normal;font-size:13.5px;color:var(--mute)}
+  .sti::after{content:"\25C6";margin:0 30px;font-size:9px;color:var(--edge);align-self:center}
+  @media (max-width:720px){.sti i{font-size:12.5px}.sti::after{margin:0 22px}}
+  @media (prefers-reduced-motion:reduce){.sttrack{animation:none}.stats{overflow-x:auto}}
 </style>
 <section class="wrap" aria-label="Career in numbers">
   <div class="stats rv">
-    <div class="st"><div class="n" data-to="6" data-suf=" yrs">6 yrs</div><div class="l">in marketing,<br>from copy to lead</div></div>
-    <div class="st"><div class="n" data-to="4" data-suf="+ yrs">4+ yrs</div><div class="l">of them<br>in crypto</div></div>
-    <div class="st"><div class="n" data-to="1.5" data-dec="1" data-suf=" yrs">1.5 yrs</div><div class="l">of them<br>in iGaming</div></div>
-    <div class="st"><div class="n" data-to="7">7</div><div class="l">regional markets<br>plus worldwide</div></div>
-    <div class="st"><div class="n" data-to="7">7</div><div class="l">niches — Web3, DeFi, CeFi,<br>GameFi, iGaming, NFT, AI</div></div>
+    <div class="sttrack" id="sttrack"><span class="sti"><b>6 yrs</b><i>in marketing, from copy to lead</i></span><span class="sti"><b>4+ yrs</b><i>in crypto</i></span><span class="sti"><b>1.5 yrs</b><i>in iGaming</i></span><span class="sti"><b>7</b><i>regional markets plus worldwide</i></span><span class="sti"><b>7</b><i>niches: Web3, DeFi, CeFi, GameFi, iGaming, NFT, AI</i></span><span class="sti"><b>7</b><i>channels run end to end</i></span><span class="sti"><b>14k+</b><i>connections on LinkedIn</i></span><span class="sti"><b>2 yrs</b><i>of B2B on LinkedIn</i></span><span class="sti"><b>since 2021</b><i>in crypto, as a participant</i></span></div>
   </div>
 </section>
 
@@ -1339,88 +1335,9 @@
     revealables.forEach(function(el){ io.observe(el); });
   }
 
-  /* ---- count up ---- */
-  var nums = [].slice.call(document.querySelectorAll(".st .n"));
-  function countUp(el){
-    var to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || "0", 10), suf = el.dataset.suf || "";
-    if (reduce) { el.textContent = to.toFixed(dec) + suf; return; }
-    var t0 = performance.now(), dur = 1100;
-    (function step(t){
-      if (el.dataset.locked) return;          // the rotating sets own the value from their first swap
-      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = (to * e).toFixed(dec) + suf;
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-  if ("IntersectionObserver" in window) {
-    var io2 = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) { countUp(e.target); io2.unobserve(e.target); } });
-    }, {threshold:0.5});
-    nums.forEach(function(n){ io2.observe(n); });
-  }
-
-  /* ---- the numbers strip cycles through sets, so the row says more than five facts ---- */
-  (function(){
-    var row = document.querySelector(".stats");
-    if (!row || reduce) return;
-    var tiles = [].slice.call(row.querySelectorAll(".st"));
-    if (tiles.length !== 5) return;
-    var SETS = [
-      [ {v:"6 yrs", l:"in marketing,<br>from copy to lead"},
-        {v:"4+ yrs", l:"of them<br>in crypto"},
-        {v:"1.5 yrs", l:"of them<br>in iGaming"},
-        {v:"7", l:"regional markets<br>plus worldwide"},
-        {v:"7", l:"niches — Web3, DeFi, CeFi,<br>GameFi, iGaming, NFT, AI"} ],
-      [ {v:"6 steps", l:"SEO copywriter<br>to SMM Lead"},
-        {v:"7", l:"channels run<br>end to end"},
-        {v:"14k+", l:"connections<br>on LinkedIn"},
-        {v:"2 yrs", l:"of B2B<br>on LinkedIn"},
-        {v:"2021", l:"in crypto since,<br>as a participant"} ]
-    ];
-    var at = 0, timer = null, paused = false, held = false, swaps = [];
-
-    function put(st, f){
-      var n = st.querySelector(".n"), l = st.querySelector(".l");
-      st.classList.add("out");
-      var t = setTimeout(function(){
-        n.dataset.locked = "1";
-        n.textContent = f.v;
-        n.classList.toggle("word", !!f.w);
-        l.innerHTML = f.l;
-        st.classList.add("noanim");
-        st.classList.remove("out");
-        st.classList.add("down");
-        void st.offsetWidth;                 // settle the start frame before easing back
-        st.classList.remove("noanim");
-        st.classList.remove("down");
-      }, 240);
-      swaps.push(t);
-    }
-    function show(i){
-      swaps.forEach(clearTimeout); swaps = [];
-      tiles.forEach(function(st, k){
-        var t = setTimeout(function(){ put(st, SETS[i][k]); }, k * 90);
-        swaps.push(t);
-      });
-    }
-    function tick(){
-      if (paused || held) return;
-      at = (at + 1) % SETS.length;
-      show(at);
-      timer = setTimeout(tick, 7000);
-    }
-    function start(){ clearTimeout(timer); if (!paused && !held) timer = setTimeout(tick, 7000); }
-    function stop(){ clearTimeout(timer); }
-
-    row.addEventListener("pointerenter", function(){ held = true; stop(); });
-    row.addEventListener("pointerleave", function(){ held = false; start(); });
-    addEventListener("visibilitychange", function(){ if (document.hidden) stop(); else start(); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function(es){
-        es.forEach(function(e){ paused = !e.isIntersecting; if (paused) stop(); else start(); });
-      }, {threshold:.25}).observe(row);
-    } else { start(); }
-  })();
+  /* ---- the numbers strip runs as a ticker; the copy makes the loop seamless ---- */
+  var stt = document.getElementById("sttrack");
+  if (stt) stt.innerHTML = stt.innerHTML + stt.innerHTML;
 
   /* ---- typing line ---- */
   var typed = document.getElementById("typed");
