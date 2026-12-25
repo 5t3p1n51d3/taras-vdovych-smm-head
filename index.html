@@ -606,27 +606,32 @@
 
 <!-- ───────── stats ───────── -->
 <style>
-  .stats{overflow:hidden;border:1px solid var(--line);
-    background:linear-gradient(180deg,var(--surface),var(--raise));margin-top:8px;padding:19px 0;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-  .sttrack{display:flex;align-items:baseline;width:max-content;animation:stslide 52s linear infinite}
+  .stats{overflow:hidden;border-block:1px solid var(--line);
+    background:linear-gradient(180deg,var(--surface),var(--raise));margin-top:8px;
+    padding:17px 0;display:flex;flex-direction:column;gap:13px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .sttrack{display:flex;align-items:baseline;width:max-content;animation:stslide 54s linear infinite}
+  .sttrack.rev{animation-name:stslideR;animation-duration:47s}
   .stats:hover .sttrack,.stats:focus-within .sttrack{animation-play-state:paused}
-  @keyframes stslide{to{transform:translateX(-50%)}}
+  @keyframes stslide{to{transform:translateX(-25%)}}
+  @keyframes stslideR{from{transform:translateX(-25%)}to{transform:none}}
   .sti{display:inline-flex;align-items:baseline;gap:10px;white-space:nowrap}
   .sti b{font-family:var(--display);font-size:clamp(20px,2.3vw,26px);font-weight:700;
     color:var(--mint);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .sti:nth-child(even) b{color:var(--gold)}
   .sti i{font-style:normal;font-size:13.5px;color:var(--mute)}
   .sti::after{content:"\25C6";margin:0 30px;font-size:9px;color:var(--edge);align-self:center}
-  @media (max-width:720px){.sti i{font-size:12.5px}.sti::after{margin:0 22px}}
+  @media (max-width:720px){.sti i{font-size:12.5px}.sti::after{margin:0 22px}.stats{gap:10px}}
   @media (prefers-reduced-motion:reduce){.sttrack{animation:none}.stats{overflow-x:auto}}
 </style>
-<section class="wrap" aria-label="Career in numbers">
+<section aria-label="Career in numbers">
   <div class="stats rv">
-    <div class="sttrack" id="sttrack"><span class="sti"><b>6 yrs</b><i>in marketing, from copy to lead</i></span><span class="sti"><b>4+ yrs</b><i>in crypto</i></span><span class="sti"><b>1.5 yrs</b><i>in iGaming</i></span><span class="sti"><b>7</b><i>regional markets plus worldwide</i></span><span class="sti"><b>7</b><i>niches: Web3, DeFi, CeFi, GameFi, iGaming, NFT, AI</i></span><span class="sti"><b>7</b><i>channels run end to end</i></span><span class="sti"><b>14k+</b><i>connections on LinkedIn</i></span><span class="sti"><b>2 yrs</b><i>of B2B on LinkedIn</i></span><span class="sti"><b>since 2021</b><i>in crypto, as a participant</i></span></div>
+    <div class="sttrack" data-rep="4"><span class="sti"><b>6 yrs</b><i>in marketing, from copy to lead</i></span><span class="sti"><b>4+ yrs</b><i>in crypto</i></span><span class="sti"><b>1.5 yrs</b><i>in iGaming</i></span><span class="sti"><b>7</b><i>regional markets plus worldwide</i></span><span class="sti"><b>7</b><i>niches: Web3, DeFi, CeFi, GameFi, iGaming, NFT, AI</i></span></div>
+    <div class="sttrack rev" data-rep="4"><span class="sti"><b>7</b><i>channels run end to end</i></span><span class="sti"><b>14k+</b><i>connections on LinkedIn</i></span><span class="sti"><b>2 yrs</b><i>of B2B on LinkedIn</i></span><span class="sti"><b>since 2021</b><i>in crypto, as a participant</i></span></div>
   </div>
 </section>
+
 
 <main id="main">
 <section class="view" id="view-about">
@@ -1336,8 +1341,11 @@
   }
 
   /* ---- the numbers strip runs as a ticker; the copy makes the loop seamless ---- */
-  var stt = document.getElementById("sttrack");
-  if (stt) stt.innerHTML = stt.innerHTML + stt.innerHTML;
+  [].slice.call(document.querySelectorAll(".sttrack")).forEach(function(t){
+    var one = t.innerHTML, n = parseInt(t.dataset.rep || "2", 10), out = "";
+    while (n--) out += one;                 // enough copies that one shift never shows a seam
+    t.innerHTML = out;
+  });
 
   /* ---- typing line ---- */
   var typed = document.getElementById("typed");
