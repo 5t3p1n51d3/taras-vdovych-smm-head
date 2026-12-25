@@ -1165,7 +1165,11 @@
   .edu .t{font-weight:600}
   .edu .s{color:var(--mute);font-size:14px;margin-top:3px}
   .edu .y{font-family:var(--mono);font-size:11px;color:var(--mint);letter-spacing:.14em;margin-top:8px}
-  footer{margin-top:62px;width:100%;border-top:1px solid var(--line);padding:22px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+  .footstrip{margin-top:62px;border-bottom:none;padding:19px 0}
+  .footstrip .sti b{color:var(--hero);font-size:clamp(18px,2vw,23px)}
+  .footstrip .sti:nth-child(3n) b{color:var(--mint)}
+  .footstrip .sti:nth-child(3n+2) b{color:var(--gold)}
+  footer{margin-top:0;width:100%;border-top:1px solid var(--line);padding:22px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
   @media (max-width:720px){.cbox{padding:34px 24px}.edu{grid-template-columns:1fr}#cv-education{padding:68px 0 0}}
 </style>
 <section class="wrap" id="cv-education">
@@ -1305,7 +1309,10 @@
   <button class="nx" id="lbNx" aria-label="Next">›</button>
   <figure><div id="lbSlot"></div><figcaption id="lbCap"></figcaption></figure>
 </div>
-<div class="wrap"><footer><span>Taras Vdovych · SMM Lead</span><span>Ukrainian · English</span><span>Lviv, Ukraine · Remote</span></footer></div>
+<div class="stats footstrip" aria-hidden="true">
+    <div class="sttrack" data-rep="4"><span class="sti"><b>Taras Vdovych</b></span><span class="sti"><b>SMM Lead</b></span><span class="sti"><b>Crypto · Web3 · iGaming</b></span><span class="sti"><b>Telegram-first growth</b></span><span class="sti"><b>Lviv, Ukraine · Remote</b></span><span class="sti"><b>Ukrainian · English</b></span><span class="sti"><b>@step_inside</b></span></div>
+  </div>
+  <div class="wrap"><footer><span>Taras Vdovych · SMM Lead</span><span>Ukrainian · English</span><span>Lviv, Ukraine · Remote</span></footer></div>
 
 
 <script>
