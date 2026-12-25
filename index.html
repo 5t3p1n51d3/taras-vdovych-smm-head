@@ -1047,7 +1047,7 @@
   .sub li b{color:var(--ink);font-weight:600}
 </style>
 <section class="block wrap" id="cv-track">
-  <div class="head rv shut"><span class="hexmark"></span><h2>Track record</h2><span class="rule"></span><button class="mini" id="foldAll" type="button">Collapse all</button><button class="fold" type="button" aria-expanded="false" aria-controls="sec-track" aria-label="Expand section"><i></i></button></div>
+  <div class="head rv shut"><span class="hexmark"></span><h2>Track record</h2><span class="rule"></span><button class="fold" type="button" aria-expanded="false" aria-controls="sec-track" aria-label="Expand section"><i></i></button></div>
   <div class="sec-body shut" id="sec-track"><div class="sw">
   <div class="tl">
     <div class="prog" id="prog"></div>
@@ -1495,18 +1495,6 @@
       btn.setAttribute("aria-expanded", String(!closed));
       drawProgress();
     });
-  });
-  var foldAll = document.getElementById("foldAll");
-  if (foldAll) foldAll.addEventListener("click", function(ev){
-    ev.stopPropagation();
-    var anyOpen = rows.some(function(r){ return !r.classList.contains("closed"); });
-    rows.forEach(function(r){
-      r.classList.toggle("closed", anyOpen);
-      var b = r.querySelector(".top");
-      if (b) b.setAttribute("aria-expanded", String(!anyOpen));
-    });
-    foldAll.textContent = anyOpen ? "Expand all" : "Collapse all";
-    drawProgress();
   });
 
   /* ---- side rail: highlight the section in view ---- */
