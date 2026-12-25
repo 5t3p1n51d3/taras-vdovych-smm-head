@@ -835,6 +835,8 @@
     .mt:hover{transform:scale(1.05)}
     .mos.lens .mt:not(:hover){transform:none}
   }
+  .gsub .tou{display:none}
+  @media (hover:none){.gsub .hov{display:none}.gsub .tou{display:inline}}
   .mt img{width:100%;height:auto;display:block}
   .mt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .mt .mn{position:absolute;left:0;bottom:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
@@ -904,7 +906,7 @@
       </label>
     </div>
 
-    <h3 class="gsub">Motion <span class="how">— 56 AI-generated clips; hover one to play it, click to open full size</span></h3>
+    <h3 class="gsub">Motion <span class="how">— 56 AI-generated clips<span class="hov">; hover one to play it, click to open full size</span><span class="tou">; they play as you scroll · tap one to open it full size</span></span></h3>
     <div class="mos" id="mos"></div>
     <p class="mosfoot">Image-to-video and text-to-video, prompted and cut in-house · no sound by design — these run muted in feed</p>
   </div>
@@ -2293,18 +2295,27 @@
         if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
         t.classList.add("idle");
       }
+      function tryPlay(t, v){
+        var p = v.play();
+        if (p && p.then) p.then(function(){ t.classList.remove("idle"); })
+                          .catch(function(){ t.classList.add("idle"); });
+        else t.classList.remove("idle");
+      }
       function run(t){
         var v = t.querySelector("video");
         if (!v) {
           v = document.createElement("video");
-          v.src = t.dataset.clip;
-          v.loop = true; v.muted = true; v.playsInline = true;
-          v.setAttribute("playsinline", ""); v.setAttribute("muted", "");
+          /* muted and inline go on before the source: iOS decides at load time */
+          v.muted = true; v.defaultMuted = true; v.playsInline = true;
+          v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+          v.setAttribute("webkit-playsinline", ""); v.setAttribute("autoplay", "");
           v.setAttribute("disablepictureinpicture", "");
+          v.loop = true; v.preload = "auto";
+          v.src = t.dataset.clip;
           t.appendChild(v);
+          v.addEventListener("loadeddata", function(){ tryPlay(t, v); }, {once:true});
         }
-        v.play().then(function(){ t.classList.remove("idle"); })
-                .catch(function(){ t.classList.add("idle"); });
+        tryPlay(t, v);
       }
       function killAll(){ mtiles.forEach(function(t){ if (t.querySelector("video")) kill(t); }); }
       function pick(){
