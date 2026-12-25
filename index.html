@@ -72,8 +72,8 @@
     --mint:#007A56; --gold:#8F6100; --ember:#CE1B3C;
     --vmint:#00C98D; --vgold:#FFB224; --onvivid:#05231A; --markA:.95;
     --ink:#0B1210; --mute:#3F4E4A; --dim:#33423D; --hero:#1E302C;
-    --onaccent:#FFFFFF; --edge:#8A9693; --veil:rgba(255,255,255,.95); --paper:#FFFFFF; --navbg:rgba(255,255,255,.9); --glass:rgba(255,255,255,.72);
-    --node:0,148,104; --node2:178,118,0; --node3:200,30,66; --nodeA:.9; --fieldA:2.3; --fieldF:.5;
+    --onaccent:#FFFFFF; --edge:#8A9693; --veil:rgba(255,255,255,.95); --paper:#FFFFFF; --herofade:transparent; --navbg:rgba(255,255,255,.9); --glass:rgba(255,255,255,.72);
+    --node:0,148,104; --node2:178,118,0; --node3:200,30,66; --nodeA:.9; --fieldA:2.3; --fieldF:.5; --fieldO:.95;
     --display:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;
     --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
@@ -85,8 +85,8 @@
       --mint:#3DE0AE; --gold:#F2B544; --ember:#FF5466;
       --ink:#E9F4F0; --mute:#86A49A; --dim:#44917A; --hero:#BFD5CE;
       --vmint:#3DE0AE; --vgold:#F2B544; --onvivid:#04120E; --markA:.6;
-      --onaccent:#04120E; --edge:#2B6956; --veil:transparent; --paper:transparent; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
-      --node:61,224,174; --node2:242,181,68; --node3:206,51,70; --nodeA:.75; --fieldA:1; --fieldF:0;
+      --onaccent:#04120E; --edge:#2B6956; --veil:transparent; --paper:transparent; --herofade:#040E0C; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
+      --node:61,224,174; --node2:242,181,68; --node3:206,51,70; --nodeA:.75; --fieldA:1; --fieldF:0; --fieldO:.5;
       color-scheme:dark;
     }
   }
@@ -95,8 +95,8 @@
     --mint:#3DE0AE; --gold:#F2B544; --ember:#FF5466;
     --ink:#E9F4F0; --mute:#86A49A; --dim:#44917A; --hero:#BFD5CE;
     --vmint:#3DE0AE; --vgold:#F2B544; --onvivid:#04120E; --markA:.6;
-      --onaccent:#04120E; --edge:#2B6956; --veil:transparent; --paper:transparent; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
-    --node:61,224,174; --node2:242,181,68; --node3:206,51,70; --nodeA:.75; --fieldA:1; --fieldF:0;
+      --onaccent:#04120E; --edge:#2B6956; --veil:transparent; --paper:transparent; --herofade:#040E0C; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
+    --node:61,224,174; --node2:242,181,68; --node3:206,51,70; --nodeA:.75; --fieldA:1; --fieldF:0; --fieldO:.5;
     color-scheme:dark;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -297,7 +297,7 @@
     .lashint{right:2px;top:24%}
     .lasnote{right:-6px;top:38px;width:min(300px,78vw)}
   }
-  #bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:.5}
+  #bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:var(--fieldO)}
   /* the field lives in the margins only: this sheet sits over it, under everything else */
   #paper{position:fixed;top:0;bottom:0;left:0;right:0;width:min(1120px,100% - 40px);
     margin-inline:auto;background:var(--paper);z-index:-1;pointer-events:none}
@@ -485,7 +485,7 @@
 <style>
   header{position:relative;padding:118px 0 64px;overflow:hidden}
   #field{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-  header::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,transparent 0%,var(--void) 78%);pointer-events:none}
+  header::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,transparent 0%,var(--herofade) 78%);pointer-events:none}
   .hero{position:relative;z-index:2;display:grid;grid-template-columns:1.45fr .85fr;gap:48px;align-items:center}
   /* the field must never run under the headline: a veil that fades out before the photo */
   .hero > div:first-child{position:relative}
@@ -1667,38 +1667,42 @@
       bx.closePath();
     }
 
-    function makeTrain(){
-      var m = rnd(6, 11);                       // module: shared, so teeth mesh
-      var depth = rnd(0, 1);                    // 0 = near, 1 = far
-      var N = 16 + (Math.random() * 30 | 0);
-      var g = [{x: rnd(-0.1, 1.1) * W, y: rnd(-200, SPAN), N: N, R: m * N / 2,
-                dir: Math.random() < .5 ? 1 : -1, ph: rnd(0, 6.28), ink: pick(INK),
-                ox: 0, oy: 0, boost: 0}];
-      var extra = 1 + (Math.random() * 2 | 0);
-      for (var i = 0; i < extra; i++) {
-        var p = g[g.length - 1];
-        var N2 = 11 + (Math.random() * 22 | 0), R2 = m * N2 / 2, a = rnd(0, 6.283);
-        // teeth sit a quarter pitch off the gear's own angle, so the mate's phase
-        // follows from the line of centres: a tooth of one lands in a gap of the other
-        var ph2 = a + Math.PI + p.N * (a - p.ph) / N2;
-        g.push({x: p.x + Math.cos(a) * (p.R + R2), y: p.y + Math.sin(a) * (p.R + R2),
-                N: N2, R: R2, dir: -p.dir, ph: ph2, ink: pick(INK),
-                ox: 0, oy: 0, boost: 0});
+    /* Two gear trains built by hand, one in each margin: fixed in place, meshing,
+       turning on the scroll. No randomness — this is the page's engine, not a texture. */
+    function chain(teeth, dir0, lean, m, depth){
+      var g = [], i, N, R, p, ang, ph;
+      for (i = 0; i < teeth.length; i++) {
+        N = teeth[i]; R = m * N / 2;
+        if (!g.length) { g.push({x: 0, y: 0, N: N, R: R, dir: dir0, ph: 0, ink: INK[0]}); continue; }
+        p = g[g.length - 1];
+        ang = Math.PI / 2 + (i % 2 ? -lean : lean);          // runs downward, leaning either way
+        ph = ang + Math.PI + p.N * (ang - p.ph) / N;         // a tooth of one into a gap of the other
+        g.push({x: p.x + Math.cos(ang) * (p.R + R), y: p.y + Math.sin(ang) * (p.R + R),
+                N: N, R: R, dir: -p.dir, ph: ph, ink: INK[i % INK.length]});
       }
-      return {g: g, depth: depth, near: 0, boost: 0, extra: 0, par: 0.06 + (1 - depth) * 0.42,
-              a: 0.10 + (1 - depth) * 0.22, lw: 0.8 + (1 - depth) * 1.7};
+      return {g: g, near: 0, boost: 0, extra: 0,
+              a: 0.10 + (1 - depth) * 0.22, lw: 0.9 + (1 - depth) * 1.5};
+    }
+    function build(cx, cy, teeth, dir0, lean, gutter, depth){
+      // size the train to the margin it lives in, then centre it there
+      var m = Math.max(2.8, Math.min(6.0, (gutter / 2 - 7) / 13.2));
+      var tr = chain(teeth, dir0, lean, m, depth), i, q;
+      var t = 1e9, b2 = -1e9, l = 1e9, r = -1e9;
+      for (i = 0; i < tr.g.length; i++) { q = tr.g[i];
+        t = Math.min(t, q.y - q.R); b2 = Math.max(b2, q.y + q.R);
+        l = Math.min(l, q.x - q.R); r = Math.max(r, q.x + q.R); }
+      var dx = cx - (l + r) / 2, dy = cy - (t + b2) / 2;
+      for (i = 0; i < tr.g.length; i++) { tr.g[i].x += dx; tr.g[i].y += dy; }
+      return tr;
     }
 
     function seed(){
       INK = palette();
-      SPAN = H + 520;
       trains = []; dust = [];
-      var n = Math.max(5, Math.min(13, Math.round(W / 155)));
-      for (var i = 0; i < n; i++) trains.push(makeTrain());
-      for (var d = 0; d < 40; d++)
-        dust.push({x: rnd(0, W), y: rnd(-100, SPAN), r: rnd(.6, 2.2),
-                   par: rnd(.05, .5), a: rnd(.12, .5), ink: pick(INK),
-                   ph: rnd(0, 6.3), sp: rnd(.4, 1.6), ox: 0, oy: 0});
+      var col = Math.min(1120, W - 40), gut = (W - col) / 2;
+      if (gut < 86) return;                     // no margin to live in — leave the page clean
+      trains.push(build(gut / 2,     H * 0.42, [21, 13, 17],  1, 0.24, gut, 0.06));
+      trains.push(build(W - gut / 2, H * 0.78, [15, 11],      -1, 0.20, gut, 0.34));
     }
 
     function resize(){
@@ -1730,8 +1734,7 @@
         tr.near = 0;
         for (var i = 0; i < tr.g.length; i++) {
           var g = tr.g[i];
-          var gy = wrapY(g.y, tr.par);
-          if (gy < -g.R * 1.6 || gy > H + g.R * 1.6) continue;
+          var gy = g.y;
           // every gear of a train turns on the same arc length, which is what meshing means
           var ang = g.dir * (scrollY * 1.0 + spin + tr.extra) / g.R + g.ph;
 
@@ -1765,14 +1768,6 @@
         }
       }
 
-      for (var d = 0; d < dust.length; d++) {
-        var p = dust[d], py = wrapY(p.y, p.par);
-        var ptx = 0, pty = 0;
-        p.ox += (ptx - p.ox) * .1; p.oy += (pty - p.oy) * .1;
-        bx.globalAlpha = p.a * FIELD * (.4 + .6 * Math.abs(Math.sin(T * p.sp + p.ph))) * (.6 + surge * .6);
-        bx.fillStyle = "rgba(" + p.ink + ",1)";
-        bx.beginPath(); bx.arc(p.x + p.ox, py + p.oy, p.r, 0, 6.2832); bx.fill();
-      }
       if (cur.on) {
         bx.globalAlpha = .5;
         bx.strokeStyle = "rgba(" + INK[0] + ",1)"; bx.lineWidth = 1.6;
