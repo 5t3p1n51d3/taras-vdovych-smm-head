@@ -72,7 +72,7 @@
     --mint:#007A56; --gold:#8F6100; --ember:#CE1B3C;
     --vmint:#00C98D; --vgold:#FFB224; --onvivid:#05231A; --markA:.95;
     --ink:#0B1210; --mute:#3F4E4A; --dim:#33423D; --hero:#1E302C;
-    --onaccent:#FFFFFF; --edge:#8A9693; --veil:rgba(255,255,255,.95); --navbg:rgba(255,255,255,.9); --glass:rgba(255,255,255,.72);
+    --onaccent:#FFFFFF; --edge:#8A9693; --veil:rgba(255,255,255,.95); --paper:#FFFFFF; --navbg:rgba(255,255,255,.9); --glass:rgba(255,255,255,.72);
     --node:0,148,104; --node2:178,118,0; --node3:200,30,66; --nodeA:.9; --fieldA:2.3; --fieldF:.5;
     --display:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;
     --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
@@ -85,7 +85,7 @@
       --mint:#3DE0AE; --gold:#F2B544; --ember:#FF5466;
       --ink:#E9F4F0; --mute:#86A49A; --dim:#44917A; --hero:#BFD5CE;
       --vmint:#3DE0AE; --vgold:#F2B544; --onvivid:#04120E; --markA:.6;
-      --onaccent:#04120E; --edge:#2B6956; --veil:transparent; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
+      --onaccent:#04120E; --edge:#2B6956; --veil:transparent; --paper:transparent; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
       --node:61,224,174; --node2:242,181,68; --node3:206,51,70; --nodeA:.75; --fieldA:1; --fieldF:0;
       color-scheme:dark;
     }
@@ -95,7 +95,7 @@
     --mint:#3DE0AE; --gold:#F2B544; --ember:#FF5466;
     --ink:#E9F4F0; --mute:#86A49A; --dim:#44917A; --hero:#BFD5CE;
     --vmint:#3DE0AE; --vgold:#F2B544; --onvivid:#04120E; --markA:.6;
-      --onaccent:#04120E; --edge:#2B6956; --veil:transparent; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
+      --onaccent:#04120E; --edge:#2B6956; --veil:transparent; --paper:transparent; --navbg:rgba(4,14,12,.74); --glass:rgba(4,14,12,.5);
     --node:61,224,174; --node2:242,181,68; --node3:206,51,70; --nodeA:.75; --fieldA:1; --fieldF:0;
     color-scheme:dark;
   }
@@ -147,11 +147,14 @@
   /* ---------- case grid ---------- */
   .pgrid{display:grid;gap:18px;margin-top:26px;
     grid-template-columns:repeat(auto-fill,minmax(188px,1fr))}
-  .pcard{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;
+  .pcard{display:block;position:relative;text-decoration:none;border-radius:12px;
     overflow:hidden;background:var(--surface);
-    transition:transform .32s cubic-bezier(.2,.8,.3,1),border-color .3s,box-shadow .32s}
-  .pcard:hover{transform:translateY(-5px);border-color:var(--mint);
-    box-shadow:0 14px 30px rgba(0,0,0,.26)}
+    transition:transform .32s cubic-bezier(.2,.8,.3,1),box-shadow .32s}
+  /* drawn on top of the artwork: a border under a clipped image renders as dashes */
+  .pcard::after{content:"";position:absolute;inset:0;border:1px solid var(--line);
+    border-radius:12px;pointer-events:none;transition:border-color .3s}
+  .pcard:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.26)}
+  .pcard:hover::after{border-color:var(--mint)}
   .pshot{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--raise)}
   .pshot img{width:100%;height:100%;object-fit:cover;display:block;
     transition:transform .5s cubic-bezier(.2,.8,.3,1)}
@@ -295,6 +298,9 @@
     .lasnote{right:-6px;top:38px;width:min(300px,78vw)}
   }
   #bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:.5}
+  /* the field lives in the margins only: this sheet sits over it, under everything else */
+  #paper{position:fixed;top:0;bottom:0;left:0;right:0;width:min(1120px,100% - 40px);
+    margin-inline:auto;background:var(--paper);z-index:-1;pointer-events:none}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #bgfx{opacity:1}
     :root:not([data-theme="light"]) #bgaura i{opacity:.7}}
   :root[data-theme="dark"] #bgfx{opacity:1}
@@ -352,6 +358,7 @@
 <body class="on-cv">
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="bgfx" aria-hidden="true"></canvas>
+<div id="paper" aria-hidden="true"></div>
 <div id="bgaura" aria-hidden="true"><i></i></div>
 
 <!-- ───────── progress + nav ───────── -->
